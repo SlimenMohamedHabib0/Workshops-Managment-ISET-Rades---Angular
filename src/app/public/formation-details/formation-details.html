@@ -1,0 +1,75 @@
+<div class="container py-4">
+    <div *ngIf="notFound" class="alert alert-warning">
+      Formation introuvable.
+    </div>
+  
+    <div *ngIf="formation">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="mb-1">{{ formation.title }}</h2>
+          <div class="text-muted">{{ formation.description }}</div>
+  
+          <div class="mt-2">
+            <span class="badge bg-secondary me-1">{{ formation.level }}</span>
+            <span class="badge bg-light text-dark me-1">{{ formation.hours }}h</span>
+            <span class="badge bg-info text-dark me-1" *ngFor="let c of formation.categories">{{ c }}</span>
+          </div>
+  
+          <div class="mt-2">
+            <span class="badge bg-primary me-1" *ngFor="let t of formation.tags">{{ t }}</span>
+          </div>
+        </div>
+  
+        <div class="text-md-end">
+          <a class="btn btn-outline-secondary" [routerLink]="['/formations']">← Retour</a>
+        </div>
+      </div>
+  
+      <div class="card mb-3">
+        <div class="card-header">Programme (PDF)</div>
+        <div class="card-body">
+          <div class="text-muted mb-2">Fichier: {{ formation.programPdf }}</div>
+          <a class="btn btn-primary" [href]="formation.programPdf" target="_blank" rel="noopener">
+            Ouvrir le programme
+          </a>
+        </div>
+      </div>
+  
+      <h4 class="mb-3">Sessions</h4>
+  
+      <div *ngIf="sessions.length === 0" class="alert alert-info">
+        Aucune session disponible pour cette formation.
+      </div>
+  
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4" *ngFor="let s of sessions">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="mb-2">
+                <div><strong>Début:</strong> {{ s.startDate }}</div>
+                <div><strong>Fin:</strong> {{ s.endDate }}</div>
+                <div><strong>Formateur(s):</strong> {{ getFormateursLabel(s) }}</div>
+              </div>
+  
+              <div class="mb-3">
+                <span class="badge bg-success me-1" *ngIf="!isFull(s)">
+                  {{ remainingPlaces(s) }} places restantes
+                </span>
+                <span class="badge bg-danger" *ngIf="isFull(s)">
+                  Complet
+                </span>
+              </div>
+  
+              <div class="mt-auto">
+                <a class="btn btn-outline-primary w-100" [class.disabled]="isFull(s)" [routerLink]="['/inscription', s.id]">
+                  S’inscrire
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  

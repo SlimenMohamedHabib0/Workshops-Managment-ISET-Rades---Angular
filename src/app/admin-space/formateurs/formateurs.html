@@ -1,0 +1,131 @@
+<div class="container py-4">
+
+    
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="m-0">Admin - Formateurs</h2>
+  
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" (click)="openAdd()">+ Ajouter</button>
+        <a class="btn btn-outline-secondary" routerLink="/admin-space">← Dashboard</a>
+      </div>
+    </div>
+  
+    <div *ngIf="message" class="alert" [class.alert-success]="success" [class.alert-danger]="!success">
+      {{ message }}
+    </div>
+  
+    <div class="card mb-4" *ngIf="showAdd || showEdit" id="editForm">
+      <div class="card-body">
+        <h5 class="mb-3">{{ showEdit ? 'Modifier un formateur' : 'Ajouter un formateur' }}</h5>
+  
+        <form (ngSubmit)="submit()">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Nom</label>
+              <input class="form-control" [(ngModel)]="form.nom" name="nom" required />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Prénom</label>
+              <input class="form-control" [(ngModel)]="form.prenom" name="prenom" required />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Email</label>
+              <input class="form-control" type="email" [(ngModel)]="form.email" name="email" required />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Téléphone</label>
+              <input class="form-control" [(ngModel)]="form.telephone" name="telephone" />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">CIN</label>
+              <input class="form-control" [(ngModel)]="form.cin" name="cin" required />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Spécialités (séparées par virgule)</label>
+              <input class="form-control" [(ngModel)]="form.specialitesText" name="specialitesText" />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Photo (chemin)</label>
+              <input class="form-control" [(ngModel)]="form.photo" name="photo" placeholder="photos/f-amine.jpg" />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">CV PDF (chemin)</label>
+              <input class="form-control" [(ngModel)]="form.cvPdf" name="cvPdf" placeholder="cv/cv-amine.pdf" />
+            </div>
+  
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary" type="submit">
+                {{ showEdit ? 'Enregistrer' : 'Ajouter' }}
+              </button>
+              <button class="btn btn-outline-secondary" type="button" (click)="closeForms()">Annuler</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="m-0">Liste des formateurs</h5>
+        </div>
+  
+        <div *ngIf="formateurs.length === 0" class="alert alert-info mb-0">
+          Aucun formateur.
+        </div>
+  
+        <div class="table-responsive" *ngIf="formateurs.length > 0">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>CIN</th>
+                <th>Spécialités</th>
+                <th>CV</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let f of formateurs">
+                <td>
+                  <img
+                    [src]="f.photo"
+                    alt="photo"
+                    style="width:48px;height:48px;object-fit:cover;border-radius:50%;"
+                  />
+                </td>
+  
+                <td>{{ f.nom }} {{ f.prenom }}</td>
+                <td>{{ f.email }}</td>
+                <td>{{ f.cin }}</td>
+                <td>{{ f.specialites.join(', ') }}</td>
+  
+                <td>
+                  <a class="btn btn-sm btn-outline-dark" [href]="f.cvPdf" target="_blank" rel="noopener">
+                    Ouvrir CV
+                  </a>
+                </td>
+  
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-primary me-2" (click)="openEdit(f)">Edit</button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="delete(f.id)">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+  
+      </div>
+    </div>
+  
+  </div>
+  

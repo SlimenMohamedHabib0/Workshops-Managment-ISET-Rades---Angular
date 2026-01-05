@@ -1,0 +1,138 @@
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="m-0">Admin - Sessions</h2>
+  
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" (click)="openAdd()">+ Ajouter</button>
+        <a class="btn btn-outline-secondary" routerLink="/admin-space">← Dashboard</a>
+      </div>
+    </div>
+  
+    <div *ngIf="message" class="alert" [class.alert-success]="success" [class.alert-danger]="!success">
+      {{ message }}
+    </div>
+  
+    
+    <div class="card mb-4" *ngIf="showAdd || showEdit" id="editForm">
+      <div class="card-body">
+        <h5 class="mb-3">{{ showEdit ? 'Modifier une session' : 'Ajouter une session' }}</h5> 
+  
+        <form (ngSubmit)="submit()">
+          <div class="row g-3">
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Formation</label>
+              <select class="form-select" [(ngModel)]="form.formationId" name="formationId" required>
+                <option *ngFor="let f of formations" [ngValue]="f.id">
+                  {{ f.title }}
+                </option>
+              </select>
+            </div>
+  
+            <div class="col-12 col-md-3">
+              <label class="form-label">Date début</label>
+              <input class="form-control" type="date" [(ngModel)]="form.startDate" name="startDate" required />
+            </div>
+  
+            <div class="col-12 col-md-3">
+              <label class="form-label">Date fin</label>
+              <input class="form-control" type="date" [(ngModel)]="form.endDate" name="endDate" required />
+            </div>
+  
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea
+                class="form-control"
+                rows="2"
+                [(ngModel)]="form.description"
+                name="description"
+                required
+              ></textarea>
+            </div>
+  
+            <div class="col-12">
+              <label class="form-label">Formateurs (1 ou 2 max)</label>
+  
+              <div class="d-flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  *ngFor="let f of formateurs"
+                  [class.btn-primary]="form.formateurIds.includes(f.id)"
+                  [class.btn-outline-primary]="!form.formateurIds.includes(f.id)"
+                  (click)="toggleFormateur(f.id)"
+                >
+                  {{ f.nom }} {{ f.prenom }}
+                </button>
+              </div>
+  
+              <div class="text-muted mt-1">
+                Sélectionnés : {{ form.formateurIds.length }}/2
+              </div>
+            </div>
+  
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary" type="submit">
+                {{ showEdit ? 'Enregistrer' : 'Ajouter' }}
+              </button>
+              <button class="btn btn-outline-secondary" type="button" (click)="closeForms()">
+                Annuler
+              </button>
+            </div>
+  
+          </div>
+        </form>
+      </div>
+    </div>
+  
+ 
+    <div class="card">
+      <div class="card-body">
+        <h5 class="mb-3">Liste des sessions</h5>
+  
+        <div *ngIf="sessions.length === 0" class="alert alert-info mb-0">
+          Aucune session.
+        </div>
+  
+        <div class="table-responsive" *ngIf="sessions.length > 0">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Formation</th>
+                <th>Début</th>
+                <th>Fin</th>
+                <th>Formateurs</th>
+                <th>Candidats</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+  
+            <tbody>
+              <tr *ngFor="let s of sessions">
+                <td>{{ s.id }}</td>
+                <td>{{ getFormationTitle(s.formationId) }}</td>
+                <td>{{ s.startDate }}</td>
+                <td>{{ s.endDate }}</td>
+                <td>{{ getSessionFormateursLabel(s) }}</td>
+                <td>{{ (s.candidates || []).length }}/15</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-primary me-2" (click)="openEdit(s)">
+                    Edit
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="delete(s.id)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+  
+          </table>
+        </div>
+  
+      </div>
+    </div>
+  
+  </div>
+  

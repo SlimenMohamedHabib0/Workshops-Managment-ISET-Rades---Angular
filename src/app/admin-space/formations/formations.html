@@ -1,0 +1,125 @@
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="m-0">Admin - Formations</h2>
+  
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" (click)="openAdd()">+ Ajouter</button>
+        <a class="btn btn-outline-secondary" routerLink="/admin-space">← Dashboard</a>
+      </div>
+    </div>
+  
+    <div *ngIf="message" class="alert" [class.alert-success]="success" [class.alert-danger]="!success">
+      {{ message }}
+    </div>
+  
+    <div class="card mb-4" *ngIf="showAdd || showEdit" id="editForm">
+      <div class="card-body">
+        <h5 class="mb-3">{{ showEdit ? 'Modifier une formation' : 'Ajouter une formation' }}</h5>
+  
+        <form (ngSubmit)="submit()">
+          <div class="row g-3">
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Titre</label>
+              <input class="form-control" [(ngModel)]="form.title" name="title" required />
+            </div>
+  
+            <div class="col-12 col-md-3">
+              <label class="form-label">Charge horaire</label>
+              <input class="form-control" type="number" [(ngModel)]="form.hours" name="hours" required />
+            </div>
+  
+            <div class="col-12 col-md-3">
+              <label class="form-label">Niveau</label>
+              <select class="form-select" [(ngModel)]="form.level" name="level">
+                <option value="Beginner">Débutant</option>
+                <option value="Intermediate">Intermédiaire</option>
+                <option value="Advanced">Avancé</option>
+              </select>
+            </div>
+  
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="2" [(ngModel)]="form.description" name="description" required></textarea>
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Tags (séparés par virgule)</label>
+              <input class="form-control" [(ngModel)]="form.tagsText" name="tagsText" />
+            </div>
+  
+            <div class="col-12 col-md-6">
+              <label class="form-label">Catégories (séparées par virgule)</label>
+              <input class="form-control" [(ngModel)]="form.categoriesText" name="categoriesText" />
+            </div>
+  
+            <div class="col-12">
+              <label class="form-label">Programme PDF (chemin)</label>
+              <input class="form-control" [(ngModel)]="form.programPdf" name="programPdf" placeholder="programs/program-angular.pdf" />
+            </div>
+  
+            <div class="col-12 d-flex gap-2">
+              <button class="btn btn-primary" type="submit">
+                {{ showEdit ? 'Enregistrer' : 'Ajouter' }}
+              </button>
+              <button class="btn btn-outline-secondary" type="button" (click)="closeForms()">Annuler</button>
+            </div>
+  
+          </div>
+        </form>
+      </div>
+    </div>
+  
+    <div class="card">
+      <div class="card-body">
+        <h5 class="mb-3">Liste des formations</h5>
+  
+        <div *ngIf="formations.length === 0" class="alert alert-info mb-0">
+          Aucune formation.
+        </div>
+  
+        <div class="table-responsive" *ngIf="formations.length > 0">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Titre</th>
+                <th>Heures</th>
+                <th>Niveau</th>
+                <th>Catégories</th>
+                <th>Tags</th>
+                <th>Programme</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+  
+            <tbody>
+              <tr *ngFor="let f of formations">
+                <td>{{ f.title }}</td>
+                <td>{{ f.hours }}</td>
+                <td>{{ f.level }}</td>
+                <td>{{ (f.categories || []).join(', ') }}</td>
+                <td>{{ (f.tags || []).join(', ') }}</td>
+  
+                <td>
+                  <a *ngIf="f.programPdf" class="btn btn-sm btn-outline-dark" [href]="f.programPdf" target="_blank" rel="noopener">
+                    Ouvrir PDF
+                  </a>
+                  <span *ngIf="!f.programPdf" class="text-muted">—</span>
+                </td>
+  
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-primary me-2" (click)="openEdit(f)">Edit</button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="delete(f.id)">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+  
+          </table>
+        </div>
+  
+      </div>
+    </div>
+  
+  </div>
+  

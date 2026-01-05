@@ -1,0 +1,66 @@
+<div class="p-4 p-md-5 rounded bg-light border mb-4">
+    <h1 class="mb-2">Projet de gestion des sessions de formations — ISET Rades</h1>
+    <p class="mb-0 text-muted">
+      Cette application présente les formations disponibles à l’ISET de Rades, permet de consulter les détails
+      (sessions à venir, formateurs, dates) et de s’inscrire aux sessions.
+    </p>
+  
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+      <a class="btn btn-primary" routerLink="/formations">Voir les formations</a>
+    </div>
+  </div>
+  
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Objectif</h5>
+          <p class="card-text mb-0">
+            Permettre la gestion et la consultation des sessions de formation au sein de l’ISET de Rades.
+          </p>
+        </div>
+      </div>
+    </div>
+  
+    <div class="col-12 col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Comment ça marche</h5>
+          <p class="card-text mb-0">
+            Recherchez une formation, ouvrez la page détails, puis inscrivez-vous à une session disponible.
+          </p>
+        </div>
+      </div>
+    </div>
+  
+    <div class="col-12 col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Règle</h5>
+          <p class="card-text mb-0">
+            Le nombre de candidats inscrits à une session est limité à <strong>15</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="m-0">Catégories de formations</h4>
+        <a class="btn btn-outline-primary btn-sm" routerLink="/formations">Toutes les formations</a>
+      </div>
+  
+      <div *ngIf="categories.length === 0" class="alert alert-info mb-0">
+        Aucune catégorie disponible pour le moment.
+      </div>
+  
+      <div class="d-flex flex-wrap gap-2" *ngIf="categories.length > 0">
+        <span class="badge text-bg-secondary p-2" *ngFor="let c of categories">
+          {{ c }}
+        </span>
+      </div>
+    </div>
+  </div>
+  

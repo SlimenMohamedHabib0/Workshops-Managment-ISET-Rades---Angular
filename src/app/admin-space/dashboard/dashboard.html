@@ -1,0 +1,64 @@
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="m-0">Admin Dashboard</h2>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-primary" (click)="go('/admin-space/formations')">Formations</button>
+        <button class="btn btn-outline-primary" (click)="go('/admin-space/sessions')">Sessions</button>
+        <button class="btn btn-outline-primary" (click)="go('/admin-space/formateurs')">Formateurs</button>
+        <button class="btn btn-outline-primary" (click)="go('/admin-space/candidats')">Candidats</button>
+      </div>
+    </div>
+  
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card text-center h-100" style="cursor: pointer" (click)="go('/admin-space/formations')">
+          <div class="card-body">
+            <h5>Formations</h5>
+            <h2>{{ formationsCount }}</h2>
+            <div class="text-muted">Gérer les formations</div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4">
+        <div class="card text-center h-100" style="cursor: pointer" (click)="go('/admin-space/sessions')">
+          <div class="card-body">
+            <h5>Sessions</h5>
+            <h2>{{ sessionsCount }}</h2>
+            <div class="text-muted">Programmer les sessions</div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4">
+        <div class="card text-center h-100" style="cursor: pointer" (click)="go('/admin-space/formateurs')">
+          <div class="card-body">
+            <h5>Formateurs</h5>
+            <h2>{{ formateursCount }}</h2>
+            <div class="text-muted">Gérer les formateurs</div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <div class="card text-center h-100" style="cursor: pointer" (click)="go('/admin-space/candidats')">
+          <div class="card-body">
+            <h5>Candidats</h5>
+            <h2>{{ candidatsCount }}</h2>
+            <div class="text-muted">Gérer les candidats</div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-6">
+        <div class="card text-center h-100">
+          <div class="card-body">
+            <h5>Inscriptions totales</h5>
+            <h2>{{ inscriptionsCount }}</h2>
+            <div class="text-muted">Somme des candidats inscrits</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
